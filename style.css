@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background: #eef1f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 360px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+label {
+  margin-top: 10px;
+  font-weight: 600;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px;
+  width: 100%;
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button.danger {
+  background: #e74c3c;
+}
+
+#result-card {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 17px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Warna status BMI */
+.normal {
+  background: #27ae60;
+}
+
+.underweight {
+  background: #f1c40f;
+}
+
+.overweight {
+  background: #e67e22;
+}
+
+.obesity {
+  background: #c0392b;
+}
+
+#advice {
+  font-size: 14px;
+}
+
+#history-list {
+  margin-top: 10px;
+  padding: 0;
+}
+
+#history-list li {
+  list-style: none;
+  background: #f7f7f7;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 8px;
+}

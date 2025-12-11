@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator BMI Estetik</title>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f7ecf8;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 380px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+        text-align: center;
+        color: #c65bcf;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 90%;
+        padding: 12px;
+        margin-top: 8px;
+        border-radius: 10px;
+        border: 1px solid #e3b5f1;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        background: #d77be6;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #be6ed2;
+    }
+
+    .hasil {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 17px;
+        text-align: center;
+        animation: fadeIn 0.7s;
+    }
+
+    .saran {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .riwayat-box {
+        margin-top: 25px;
+        padding: 15px;
+        background: #f4e1fa;
+        border-radius: 10px;
+        max-height: 180px;
+        overflow-y: auto;
+    }
+
+    .item {
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        border-left: 5px solid #c65bcf;
+        animation: fadeIn 0.5s;
+    }
+
+    .hapus-btn {
+        margin-top: 10px;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        background: #ff6e6e;
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    
+    .custom-scroll-wrapper {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    background-color: #e6f7ff;
+    padding: 12px 0;
+    border: 2px solid #005f73;
+}
+
+.custom-scrolling-text {
+    animation: custom-text-move 18s linear infinite; 
+    display: inline-block;
+    padding-left: 100%;
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #00334c;
+}
+
+@keyframes custom-text-move {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Kalkulator BMI</h2>
+    <div class="custom-scroll-wrapper">
+    <div class="custom-scrolling-text">
+        Cek BMI kamu sekarang, langkah kecil menuju hidup lebih sehat!
+    </div>
+</div>
+    <h2>
+        
+        
+    </h2>
+
+    <label>Berat Badan (kg)</label>
+    <input type="number" id="berat">
+
+    <label>Tinggi Badan (cm)</label>
+    <input type="number" id="tinggi">
+
+    <button onclick="hitungBMI()">Hitung BMI</button>
+
+    <div id="hasil" class="hasil"></div>
+    <div id="saran" class="saran"></div>
+
+    <h3>Riwayat Perhitungan</h3>
+    <div class="riwayat-box" id="riwayat"></div>
+
+    <button class="hapus-btn" onclick="hapusRiwayat()">Hapus Riwayat</button>
+</div>
+
+<script>
+function hitungBMI() {
+    let bb = parseFloat(document.getElementById("berat").value);
+    let tb = parseFloat(document.getElementById("tinggi").value) / 100;
+
+    if (!bb || !tb) {
+        alert("Isi berat dan tinggi dulu ya!");
+        return;
+    }
+
+    let bmi = (bb / (tb * tb)).toFixed(1);
+    let hasilBox = document.getElementById("hasil");
+    let saranBox = document.getElementById("saran");
+
+    let status = "";
+    let warna = "";
+    let saran = "";
+    let polaMakan = "";
+    let polaHidup = "";
+
+    if (bmi < 18.5) {
+        status = "Rendah";
+        warna = "#ffd86b";
+        saran = "Perbanyak makan bergizi dan tinggi kalori ya!";
+        polaMakan = "Konsumsi makanan tinggi protein dan kalori, seperti telur, ayam, ikan, alpukat, kacang-kacangan.";
+        polaHidup = "Tidur cukup, olahraga ringan seperti latihan beban untuk meningkatkan massa otot.";
+    } 
+    else if (bmi < 24.9) {
+        status = "Normal";
+        warna = "#7cd67c";
+        saran = "Bagus! BMI kamu normal, pertahankan pola hidup sehat.";
+        polaMakan = "Konsumsi makanan seimbang: sayur, buah, karbohidrat kompleks, protein tanpa lemak.";
+        polaHidup = "Olahraga rutin 3–4 kali/minggu dan banyak bergerak.";
+    } 
+    else if (bmi < 29.9) {
+        status = "Berlebih";
+        warna = "#ffb264";
+        saran = "Jaga pola makan dan mulai olahraga rutin, ya!";
+        polaMakan = "Kurangi gula, minuman manis, gorengan. Perbanyak sayur dan protein.";
+        polaHidup = "Mulai jogging ringan, yoga, atau jalan kaki minimal 30 menit.";
+    } 
+    else {
+        status = "Obesitas";
+        warna = "#ff6e6e";
+        saran = "Waspada ya, mulai perbaiki pola makan dan olahraga teratur.";
+        polaMakan = "Hindari fast food, gorengan, makanan manis. Pilih makanan rebus/kukus.";
+        polaHidup = "Olahraga bertahap, perbanyak jalan kaki, hindari duduk terlalu lama, tidur cukup.";
+    }
+
+    hasilBox.style.background = warna;
+    hasilBox.innerHTML = `BMI Kamu: <b>${bmi}</b> (${status})`;
+    saranBox.innerHTML = saran;
+
+    simpanRiwayat(bmi, status, polaMakan, polaHidup);
+}
+
+function simpanRiwayat(bmi, status, polaMakan, polaHidup) {
+    let data = JSON.parse(localStorage.getItem("dataBMI")) || [];
+    let waktu = new Date().toLocaleString("id-ID");
+
+    data.push({ 
+        bmi: bmi, 
+        status: status, 
+        waktu: waktu,
+        makan: polaMakan,
+        hidup: polaHidup
+    });
+
+    localStorage.setItem("dataBMI", JSON.stringify(data));
+    tampilRiwayat();
+}
+
+function tampilRiwayat() {
+    let data = JSON.parse(localStorage.getItem("dataBMI")) || [];
+    let box = document.getElementById("riwayat");
+
+    box.innerHTML = "";
+
+    data.forEach(item => {
+        box.innerHTML += `
+        <div class="item">
+            <b>${item.bmi}</b> (${item.status}) <br>
+            <small>${item.waktu}</small><br><br>
+
+            <b>Pola Makan:</b>
+            <div style="font-size: 13px; color: #555;">${item.makan}</div><br>
+
+            <b>Pola Hidup:</b>
+            <div style="font-size: 13px; color: #555;">${item.hidup}</div>
+        </div>`;
+    });
+}
+
+function hapusRiwayat() {
+    localStorage.removeItem("dataBMI");
+    tampilRiwayat();
+}
+
+tampilRiwayat();
+</script>
+
+</body>
+</html>
